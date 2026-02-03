@@ -32,7 +32,7 @@ func NewAlbumService() *AlbumService {
 func (s *AlbumService) GetAllAlbums() []models.Album {
 	s.mu.RLock()
 	defer s.mu.RUnlock()
-	
+
 	// Return a copy to prevent external modification
 	result := make([]models.Album, len(s.albums))
 	copy(result, s.albums)
@@ -43,7 +43,7 @@ func (s *AlbumService) GetAllAlbums() []models.Album {
 func (s *AlbumService) GetAlbumByID(id string) (*models.Album, error) {
 	s.mu.RLock()
 	defer s.mu.RUnlock()
-	
+
 	for i := range s.albums {
 		if s.albums[i].ID == id {
 			album := s.albums[i]
@@ -57,14 +57,14 @@ func (s *AlbumService) GetAlbumByID(id string) (*models.Album, error) {
 func (s *AlbumService) CreateAlbum(album models.Album) (*models.Album, error) {
 	s.mu.Lock()
 	defer s.mu.Unlock()
-	
+
 	// Check if ID already exists
 	for i := range s.albums {
 		if s.albums[i].ID == album.ID {
 			return nil, errors.New("album with this ID already exists")
 		}
 	}
-	
+
 	s.albums = append(s.albums, album)
 	return &album, nil
 }
@@ -73,7 +73,7 @@ func (s *AlbumService) CreateAlbum(album models.Album) (*models.Album, error) {
 func (s *AlbumService) UpdateAlbum(id string, album models.Album) (*models.Album, error) {
 	s.mu.Lock()
 	defer s.mu.Unlock()
-	
+
 	for i := range s.albums {
 		if s.albums[i].ID == id {
 			album.ID = id // Ensure ID matches
@@ -88,7 +88,7 @@ func (s *AlbumService) UpdateAlbum(id string, album models.Album) (*models.Album
 func (s *AlbumService) DeleteAlbum(id string) error {
 	s.mu.Lock()
 	defer s.mu.Unlock()
-	
+
 	for i := range s.albums {
 		if s.albums[i].ID == id {
 			s.albums = append(s.albums[:i], s.albums[i+1:]...)
@@ -97,4 +97,3 @@ func (s *AlbumService) DeleteAlbum(id string) error {
 	}
 	return ErrAlbumNotFound
 }
-

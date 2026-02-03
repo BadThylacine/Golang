@@ -7,4 +7,3 @@ type Album struct {
 	Artist string  `json:"artist" binding:"required"`
 	Price  float64 `json:"price" binding:"required,gt=0"`
 }
-
